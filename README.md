@@ -2,7 +2,7 @@
 
 I build **LLM agents that act on real data and real tools without going off the rails**: tool calling, approvals, evals, observability, and the guardrails that make an agent safe to put in front of a customer.
 
-Self-taught. I designed, built and run **[Astrée](https://astree.online)**, an AI product for law firms, in production, from architecture to operations.
+Self-taught. I designed and built **[Astrée](https://astree.online)**, a production-ready AI product for law firms, from architecture to operations.
 
 📍 Paris · 🟢 **Open to a full-time AI agent / LLM engineer role** (Paris, hybrid or remote) · 🇫🇷 🇬🇧
 
@@ -22,7 +22,7 @@ Self-taught. I designed, built and run **[Astrée](https://astree.online)**, an 
 
 ## Featured work
 
-### [Astrée](https://github.com/AlexisDevos/astree-case-study) — AI document intelligence for law firms · *in production*
+### [Astrée](https://github.com/AlexisDevos/astree-case-study) — AI document intelligence for law firms · *production-ready*
 
 Next.js · TypeScript · PostgreSQL · Prisma · Redis/BullMQ · LLM APIs
 
@@ -30,7 +30,7 @@ Next.js · TypeScript · PostgreSQL · Prisma · Redis/BullMQ · LLM APIs
 - Application-level encryption of client documents, SSO and passkeys, row-level security with cross-tenant integration tests.
 - 11 promptfoo regression suites; 800+ test files including Playwright end-to-end.
 
-### [Astrée Agent](https://github.com/AlexisDevos/astree-agent-case-study) — a legal agent that cannot act alone · *prototype*
+### [Astrée Agent](https://github.com/AlexisDevos/astree-agent-case-study) — a legal agent that cannot act alone · *functional*
 
 Rust · Tauri 2 · TypeScript · SQLite · local models
 
