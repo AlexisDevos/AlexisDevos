@@ -61,7 +61,7 @@ Result: about 210 pull requests merged on Astrée in two weeks, each one through
 ## Open source
 
 - **[Command Code #371](https://github.com/CommandCodeAI/command-code/issues/371)** — found and diagnosed an MCP process leak: Python MCP servers orphaned on every closed terminal session (60 processes, 1.52 GB), traced to `detached: true` + `.unref()`. Confirmed by the maintainers and fixed in the next release (MCP servers now shut down on `SIGINT`/`SIGTERM`/`SIGHUP`).
-- **[T3 Code #7331](https://github.com/pingdotgg/t3code/issues/7331)** — designed and prototyped a DeepSeek Harness provider (driver, adapter, JSON-RPC runtime, streaming, model discovery); the proposal drew 31 👍 from the community.
+- **[T3 Code #7331](https://github.com/pingdotgg/t3code/issues/7331)** — designed and prototyped a DeepSeek Harness provider (driver, adapter, JSON-RPC runtime, streaming, model discovery); backed by 40 community members on the issue and 37 upvotes on the follow-up discussion.
 - **[DeepSeek Harness #2888](https://github.com/deepseek-ai/deepseek-harness/discussions/2888)** — specified and implemented the SDK session lifecycle (`session/cancel`, `session/close`), 107/107 tests, lint and typecheck green.
 
 ## Stack
