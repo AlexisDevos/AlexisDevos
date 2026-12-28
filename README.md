@@ -1,76 +1,79 @@
-# Alexis Devos — AI Agent Engineer
+# Alexis Devos — Full-Stack & AI Systems Engineer
 
-I build **LLM agents that act on real data and real tools without going off the rails**: tool calling, approvals, evals, observability, and the guardrails that make an agent safe to put in front of a customer.
+I build **production full-stack products, reliable AI systems, and native developer tools** — from PostgreSQL isolation and Rust backend services to React interfaces, native macOS/Swift audio pipelines, and Linux production operations.
 
-Self-taught. I designed and built **[Astrée](https://astree.online)**, a production-ready AI product for law firms, from architecture to operations.
+Self-taught. Based in Paris. Designed, built, and operated **[Astrée](https://astree.online)** (multi-tenant AI document platform for legal teams) and **[Murmure](https://github.com/AlexisDevos/murmure)** (native Swift + Rust + Metal 2 voice dictation & companion deck).
 
-📍 Paris · 🟢 **Open to a full-time AI agent / LLM engineer role** (Paris, hybrid or remote) · 🇫🇷 🇬🇧
+📍 Paris · 🟢 **Open to full-time Full-Stack / AI / Forward Deployed Engineer roles** (Paris, hybrid or remote) · 🇫🇷 🇬🇧
 
 [LinkedIn](https://www.linkedin.com/in/alexis4astree/) · [astree.online](https://astree.online)
 
 ---
 
-## What I can do for your team
+## Featured Work
 
-| | |
-| --- | --- |
-| **Ship agents to production** | Tool calling over a closed catalog, human approval for anything with an external effect, idempotent background jobs, retries that never replay an effect twice |
-| **Make them measurable** | Prompt regression suites (promptfoo) including prompt injection hidden in documents and citation grounding; evals on a synthetic customer; LLM cost tracking with a hard stop |
-| **Make them safe** | "The model proposes, the gateway decides": untrusted content is data, never an instruction; approvals bound to one exact action; hash-chained audit log; tenant isolation with PostgreSQL row-level security |
-| **Run them** | Sentry with PII scrubbing, Prometheus metrics, Grafana, runbooks, releases and rollbacks |
-| **Build fast with coding agents** | I run my own development as a pipeline of parallel coding agents (Claude Code), gated by tests, model-routed code review and a merge train I designed |
+### [Murmure + ConsoleDeck](https://github.com/AlexisDevos/murmure) — Native macOS Voice Dictation, Metal 2 Engine & Tablet Companion · *Apache-2.0*
 
-## Featured work
+Swift · Rust · Metal 2 · CoreAudio · whisper.cpp · Android (Java) · Bluetooth HID
 
-### [Astrée](https://github.com/AlexisDevos/astree-case-study) — AI document intelligence for law firms · *production-ready*
+- **6.37 MiB cold idle RAM · 0.008% idle CPU · 0 background helpers** — native macOS 15+ menu-bar app with zero Electron, zero Tauri, and zero non-system dylibs.
+- **Lock-free Rust audio core** (`2.15 ns/frame` p50 ring buffer over CoreAudio AUHAL), 100% offline local Whisper + BYOK cloud providers (Groq, OpenAI, Mistral EU, Deepgram), hands-free MCP desktop agent (Skydive), screen capture, and Apple Vision OCR.
+- **60 fps Metal 2 visual companions** + standalone browser **Web Pack Studio** for custom `.murmurepack` themes.
+- **ConsoleDeck Android tablet companion (`companion/consoledeck`)**: native Java launcher with Bluetooth HID trackpad/keyboard, remote Mac & tablet dictation, and live multi-agent desk monitor backed by local Swift & Python Mac bridges.
 
-Next.js · TypeScript · PostgreSQL · Prisma · Redis/BullMQ · LLM APIs
+### [Astrée](https://github.com/AlexisDevos/astree-case-study) — AI Document Intelligence SaaS for Law Firms · *case study (private code)*
 
-- Agents that triage Gmail, import Google Drive (OAuth + push webhooks), extract deadlines to the calendar and write a morning briefing, run as ~20 background job types.
-- Application-level encryption of client documents, SSO and passkeys, row-level security with cross-tenant integration tests.
-- 11 promptfoo regression suites; 800+ test files including Playwright end-to-end.
+TypeScript · Next.js 16 · React 19 · PostgreSQL 16 (RLS + pgvector) · Redis/BullMQ · Rust
 
-### [Astrée Agent](https://github.com/AlexisDevos/astree-agent-case-study) — a legal agent that cannot act alone · *functional*
+- Multi-tenant production SaaS (`178` API routes, `134` migrations, `1,092` test files including `41` Playwright E2E specs, `28` BullMQ worker job types).
+- Real customer integrations: **Gmail**, **Google Drive** (OAuth + push webhooks), **Microsoft 365 Graph** (Outlook Mail + bidirectional Calendar), **IMAP**, and HMAC/OTP-protected client document collection.
+- Application-level **AES-256-GCM / HKDF** encryption bound to `(tenant, field, record)`, PostgreSQL **Row-Level Security**, `11` **promptfoo** LLM regression & prompt-injection suites, and a standalone **Rust auth sidecar (`astree-auth`)** deployed in production (OAuth 2.1, WebAuthn passkeys, 2FA TOTP).
 
-Rust · Tauri 2 · TypeScript · SQLite · local models
+### Astrée MJPM & Rust Core *(private)* — Regulated Legal-Financial & HDS Architecture
 
-- An always-on desktop agent: a TypeScript engine plans and proposes tool calls; a separate **Rust gateway** is the only process allowed to act (validate → classify → policy → audit → allow / ask / deny).
-- Every external action needs a single-use approval bound to its exact digest; content from emails taints the turn; no effect runs without an audit record.
-- Evaluated on a synthetic law firm; 45 ADRs, architecture written before code.
+Rust (Axum 0.8, SQLx 0.9, utoipa 6) · React 19 · Vite · TanStack Query · PostgreSQL 16
 
-### [dsh-remote-vps](https://github.com/AlexisDevos/dsh-remote-vps) — remote tools for an open-source agent harness · *MIT*
+- `31` domain crates (`#![forbid(unsafe_code)]`, `unwrap_used = deny`) with end-to-end OpenAPI 3.1 typed clients (`openapi-fetch`), integer-cent accounting (`i64`), SEPA `pain.001` XSD validation with 4-eyes IBAN anti-fraud, isolated HDS health vault (separate PG pools, zero cross-schema joins), Typst + veraPDF PDF/A-2b generation, and network-isolated OCR workers.
 
-Rust · gRPC/Protobuf · systemd · SSH
+### [DeepSeek Harness Integrations](https://github.com/AlexisDevos/deepseek-harness-integrations) — Protocol Provider & SDK Session Lifecycle · *MIT*
 
-- Gives a coding agent read / write / grep / exec on a remote server through a hardened daemon: loopback only, SSH tunnel, exec disabled by default with an allowlist, sandboxed systemd unit.
-- Versioned releases with SHA-256 verified binaries for Linux and macOS.
+TypeScript · Effect-TS · JSON-RPC
 
-## How I work with coding agents
+- Native DeepSeek Harness provider for **T3 Code** (`DshAdapter`, `DshRuntime`, single-flight subprocess lifecycle, reference-counted runtimes, serial event fiber, integration tests against a real scripted subprocess).
+- Wire protocol implementation of `session/cancel` and `session/close` for the DeepSeek Harness SDK (`107/107` tests green).
 
-I don't just use AI to write code; I engineer the system around it. My delivery kit takes work from an approved backlog to a merged pull request:
+### [dsh-remote-vps](https://github.com/AlexisDevos/dsh-remote-vps) — Hardened Remote File & Exec Daemon · *MIT (archived)*
 
-- each task built in its own isolated worktree and database;
-- targeted tests during the day, the full suite at night;
-- security-sensitive changes reviewed by a stronger model, the rest in a grouped review;
-- a merge train that re-verifies the exact merged tree before publishing;
-- anything outside a task's scope is parked for a human, never worked around;
-- cost measured per model and per task, so model routing is a measured choice.
+Rust · gRPC / Protobuf · systemd · SSH
 
-Result: about 210 pull requests merged on Astrée in two weeks, each one through the same gates.
-
-## Open source
-
-- **[Command Code #371](https://github.com/CommandCodeAI/command-code/issues/371)** — found and diagnosed an MCP process leak: Python MCP servers orphaned on every closed terminal session (60 processes, 1.52 GB), traced to `detached: true` + `.unref()`. Confirmed by the maintainers and fixed in the next release (MCP servers now shut down on `SIGINT`/`SIGTERM`/`SIGHUP`).
-- **[T3 Code #7331](https://github.com/pingdotgg/t3code/issues/7331)** — designed and prototyped a DeepSeek Harness provider (driver, adapter, JSON-RPC runtime, streaming, model discovery), [code here](https://github.com/AlexisDevos/deepseek-harness-integrations/tree/main/t3code-dsh-provider); backed by 40 community members on the issue and 37 upvotes on the follow-up discussion.
-- **[DeepSeek Harness #2888](https://github.com/deepseek-ai/deepseek-harness/discussions/2888)** — specified and implemented the SDK session lifecycle (`session/cancel`, `session/close`), 107/107 tests, lint and typecheck green, [code here](https://github.com/AlexisDevos/deepseek-harness-integrations/tree/main/dsh-sdk-session-lifecycle).
-
-## Stack
-
-**Languages:** TypeScript · Rust · Python · SQL
-**AI:** LLM APIs (Anthropic, OpenAI-compatible) · tool calling · MCP · RAG · promptfoo evals · prompt-injection defense
-**Backend:** Next.js · Node.js · PostgreSQL · Prisma · Redis/BullMQ · gRPC
-**Desktop & infra:** Tauri · Docker · Linux/systemd · Sentry · Prometheus · Grafana · GitHub Actions
+- Loopback-only gRPC daemon (`0 unwrap()`, path traversal & symlink confinement, explicit `Exec` allowlist, sandboxed `systemd` unit) for safe remote server operations over SSH tunnels.
 
 ---
 
-*Most of my code lives in private repositories (Astrée is a commercial product). I'm happy to walk you through it live — [send me a message](https://www.linkedin.com/in/alexis4astree/).*
+## Open Source
+
+- **[Command Code #371](https://github.com/CommandCodeAI/command-code/issues/371)** — diagnosed an MCP process leak (60 orphaned Python MCP servers, 1.52 GB RAM) traced to `detached: true` + `.unref()`. Confirmed by maintainers and fixed upstream (`SIGINT`/`SIGTERM`/`SIGHUP` shutdown).
+- **[T3 Code #7331](https://github.com/pingdotgg/t3code/issues/7331)** — designed and implemented a native DeepSeek Harness provider ([code](https://github.com/AlexisDevos/deepseek-harness-integrations/tree/main/t3code-dsh-provider)).
+- **[DeepSeek Harness #2888](https://github.com/deepseek-ai/deepseek-harness/discussions/2888)** — specified and implemented SDK `session/cancel` & `session/close` lifecycle methods ([code](https://github.com/AlexisDevos/deepseek-harness-integrations/tree/main/dsh-sdk-session-lifecycle)).
+
+---
+
+## Engineering Approach
+
+- **Invariants in code, not docs:** database-enforced tenant isolation (PostgreSQL RLS), typed end-to-end API contracts (OpenAPI 3.1 / JSON Schema), fail-closed startup checks for encryption keys and external endpoints.
+- **Observable & testable AI:** deterministic tools over closed catalogs, word-for-word citation grounding, automated LLM regression & prompt-injection evals (`promptfoo`), and hard cost/rate limits.
+- **Pragmatic production operations:** reproducible Docker Compose & hardened `systemd` deployments, pre-migration encrypted backups with rollback tags, PII-scrubbed Sentry, Prometheus metrics, and Grafana/Loki dashboards.
+
+---
+
+## Stack
+
+**Languages:** TypeScript · Rust · Swift · Python · SQL · Java (Android)
+**Frontend & Desktop:** React 19 · Next.js · Vite · Tailwind CSS · TanStack Router & Query · Metal 2 · CoreAudio · Tauri
+**Backend & Data:** Node.js · Axum · SQLx · Prisma · PostgreSQL 16 (RLS, pgvector) · Redis / BullMQ · gRPC / Protobuf · OpenAPI 3.1
+**AI & Integrations:** LLM tool calling · RAG & citation grounding · promptfoo evals · MCP · whisper.cpp · OAuth 2.1 / WebAuthn · Gmail / Google Drive / Microsoft 365 Graph / IMAP / Stripe / SEPA
+**Infra & Ops:** Linux · Docker Compose · Nginx · systemd · Sentry · OpenTelemetry · Prometheus · Grafana / Loki
+
+---
+
+*Commercial Astrée repositories are private — happy to walk through architecture and code live. [Reach out on LinkedIn](https://www.linkedin.com/in/alexis4astree/).*
